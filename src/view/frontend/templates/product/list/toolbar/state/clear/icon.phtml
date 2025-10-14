@@ -1,0 +1,30 @@
+<?php
+
+declare(strict_types=1);
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HeroiconsOutline;
+use Infrangible\CatalogFilterStateToolbar\Block\Product\ProductList\Toolbar\State\Clear;
+use Magento\Framework\Escaper;
+use Magento\Framework\View\TemplateEngine\Php;
+
+/**
+ * @author      Andreas Knollmann
+ * @copyright   2014-2025 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ */
+
+/** @var Php $this */
+/** @var Escaper $escaper */
+/** @var Clear $block */
+/** @var ViewModelRegistry $viewModels */
+
+/** @var HeroiconsOutline $heroIcons */
+$heroIcons = $viewModels->require(HeroiconsOutline::class);
+?>
+
+<a class="py-2 px-2 text-center block action remove text-slate-600 hover:text-slate-800"
+   href="<?= $escaper->escapeUrl($block->getClearUrl()); ?>"
+   title="<?= $escaper->escapeHtml(__('Clear All')); ?>">
+    <?= $heroIcons->trashHtml('', 20, 20, ["aria-hidden" => "true"]); ?>
+</a>

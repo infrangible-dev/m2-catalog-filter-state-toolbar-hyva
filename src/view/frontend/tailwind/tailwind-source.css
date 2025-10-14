@@ -1,0 +1,10 @@
+/**
+ * @author      Andreas Knollmann
+ * @copyright   2014-2025 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ */
+
+.catalog-category-view .page-main .columns .sidebar-main .filter-content .filter-current,
+.catalogsearch-result-index .page-main .columns .sidebar-main .filter-content .filter-current {
+    display: none;
+}
