@@ -2,34 +2,35 @@
 
 <!--
  * @author      Andreas Knollmann
- * @copyright   2014-2025 Softwareentwicklung Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
  * @license     http://www.opensource.org/licenses/mit-license.php MIT
 -->
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
     <body>
-        <referenceBlock name="category.product.list.additional.state">
+        <referenceBlock name="search.product.list.additional.state">
             <arguments>
                 <argument name="toolbarClass" xsi:type="string">toolbar toolbar-filters py-2</argument>
                 <argument name="itemsClass" xsi:type="string">items grid lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 grid-flow-row gap-2 items-center</argument>
             </arguments>
         </referenceBlock>
-        <referenceBlock name="category.product.list.additional.state.item">
+        <referenceBlock name="search.product.list.additional.state.item">
+            <arguments>
+                <argument name="itemClass" xsi:type="string">item card flex justify-between items-center</argument>
+                <argument name="linkClass" xsi:type="string">action remove block w-full</argument>
+                <argument name="labelClass" xsi:type="string">filter-label after:content-[':']</argument>
+            </arguments>
+        </referenceBlock>
+        <referenceContainer name="search.product.list.additional.state.item.additional">
+            <block class="Infrangible\CatalogFilterStateToolbar\Block\Product\ProductList\Toolbar\State\Item" name="search.product.list.additional.state.item.additional.icon" template="Infrangible_CatalogFilterStateToolbarHyva::product/list/toolbar/state/item/icon.phtml"/>
+        </referenceContainer>
+        <referenceBlock name="search.product.list.additional.state.clear">
             <arguments>
                 <argument name="itemClass" xsi:type="string">item card flex justify-between items-center</argument>
                 <argument name="linkClass" xsi:type="string">action remove block w-full</argument>
             </arguments>
-            <referenceContainer name="category.product.list.additional.state.item.additional">
-                <block class="Infrangible\CatalogFilterStateToolbar\Block\Product\ProductList\Toolbar\State\Item" name="category.product.list.additional.state.item.additional.icon" template="Infrangible_CatalogFilterStateToolbarHyva::product/list/toolbar/state/item/icon.phtml"/>
-            </referenceContainer>
         </referenceBlock>
-        <referenceBlock name="category.product.list.additional.state.clear">
-            <arguments>
-                <argument name="itemClass" xsi:type="string">item card flex justify-between items-center</argument>
-                <argument name="linkClass" xsi:type="string">action remove block w-full</argument>
-            </arguments>
-            <referenceContainer name="category.product.list.additional.state.clear.additional">
-                <block class="Infrangible\CatalogFilterStateToolbar\Block\Product\ProductList\Toolbar\State\Clear" name="category.product.list.additional.state.clear.additional.icon" template="Infrangible_CatalogFilterStateToolbarHyva::product/list/toolbar/state/clear/icon.phtml"/>
-            </referenceContainer>
-        </referenceBlock>
+        <referenceContainer name="search.product.list.additional.state.clear.additional">
+            <block class="Infrangible\CatalogFilterStateToolbar\Block\Product\ProductList\Toolbar\State\Clear" name="search.product.list.additional.state.clear.additional.icon" template="Infrangible_CatalogFilterStateToolbarHyva::product/list/toolbar/state/clear/icon.phtml"/>
+        </referenceContainer>
     </body>
 </page>
