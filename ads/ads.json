@@ -17,6 +17,8 @@
         "webServerType": "apache_php",
         "webServerVersion": "2.4",
         "phpVersion": "8.2",
+        "containerStartedCommand": "false",
+        "containerBootstrapCommand": "command -v cosyses >/dev/null || wget --no-cache -q -O - https://raw.githubusercontent.com/cosyses/app/master/setup.sh | bash",
         "containerVolumes": [
             "{configPath}/../src:/var/www/magento/htdocs/app/code/Infrangible/CatalogFilterStateToolbarHyva:www-data"
         ],
